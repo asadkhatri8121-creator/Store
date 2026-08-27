@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartMart - Super Store Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+<!-- ================= LOGIN ================= -->
+
+<section id="loginScreen" class="login-screen">
+
+    <div class="login-card">
+
+        <div class="login-logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+
+            <h1>SmartMart</h1>
+            <p>Super Store Management System</p>
+        </div>
+
+        <form id="loginForm">
+
+            <div class="input-group">
+                <label>Username</label>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-user"></i>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter username"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        id="togglePassword"
+                    >
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button class="login-btn" type="submit">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                Sign In
+            </button>
+
+            <p id="loginMessage" class="login-message"></p>
+
+        </form>
+
+        <div class="login-footer">
+            <span><i class="fa-solid fa-shield-halved"></i></span>
+            Secure API Authentication
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MAIN APP ================= -->
+
+<div id="app" class="app hidden">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+
+            <div>
+                <h2>SmartMart</h2>
+                <small>Super Store</small>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">MAIN MENU</p>
+
+            <button class="nav-item active" data-page="dashboard">
+                <i class="fa-solid fa-chart-pie"></i>
+                Dashboard
+            </button>
+
+            <button class="nav-item" data-page="products">
+                <i class="fa-solid fa-box"></i>
+                Products
+            </button>
+
+            <button class="nav-item" data-page="billing">
+                <i class="fa-solid fa-cash-register"></i>
+                Billing / POS
+            </button>
+
+            <button class="nav-item" data-page="customers">
+                <i class="fa-solid fa-users"></i>
+                Customers
+            </button>
+
+            <button class="nav-item" data-page="sales">
+                <i class="fa-solid fa-receipt"></i>
+                Sales
+            </button>
+
+            <button class="nav-item" data-page="api">
+                <i class="fa-solid fa-code"></i>
+                API Activity
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="store-status">
+                <span class="status-dot"></span>
+
+                <div>
+                    <strong>API Connected</strong>
+                    <small>REST Service Online</small>
+                </div>
+            </div>
+
+            <button id="logoutBtn" class="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div>
+
+                <button id="mobileMenuBtn" class="mobile-menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <h2 id="pageTitle">Dashboard</h2>
+                <p id="pageSubtitle">Welcome back to SmartMart</p>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="api-methods">
+
+                    <span class="method get">GET</span>
+                    <span class="method post">POST</span>
+                    <span class="method put">PUT</span>
+                    <span class="method delete">DELETE</span>
+
+                </div>
+
+
+                <div class="user-profile">
+
+                    <img
+                        id="userImage"
+                        src="https://dummyjson.com/icon/emilys/64"
+                        alt="User"
+                    >
+
+                    <div>
+                        <strong id="userName">Admin</strong>
+                        <small>Store Manager</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section id="dashboardPage" class="page">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Dashboard Overview</h1>
+                    <p>Monitor your store performance and inventory.</p>
+                </div>
+
+                <button class="primary-btn" data-page-btn="products">
+                    <i class="fa-solid fa-box"></i>
+                    Manage Products
+                </button>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-box"></i>
+                    </div>
+
+                    <div>
+                        <span>Total Products</span>
+                        <strong id="totalProducts">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-money-bill-trend-up"></i>
+                    </div>
+
+                    <div>
+                        <span>Store Value</span>
+                        <strong id="storeValue">Rs. 0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+
+                    <div>
+                        <span>Low Stock</span>
+                        <strong id="lowStock">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <div>
+                        <span>Categories</span>
+                        <strong id="categoryCount">0</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Recent Products</h3>
+                            <p>Latest inventory from API</p>
+                        </div>
+
+                        <button class="text-btn" data-page-btn="products">
+                            View All
+                        </button>
+
+                    </div>
+
+                    <div id="recentProducts" class="recent-list"></div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>API Methods</h3>
+                            <p>REST operations used in this project</p>
+                        </div>
+
+                    </div>
+
+                    <div class="api-list">
+
+                        <div>
+                            <span class="method get">GET</span>
+                            <p>Fetch products from API</p>
+                        </div>
+
+                        <div>
+                            <span class="method post">POST</span>
+                            <p>Create a new product</p>
+                        </div>
+
+                        <div>
+                            <span class="method put">PUT</span>
+                            <p>Update existing product</p>
+                        </div>
+
+                        <div>
+                            <span class="method delete">DELETE</span>
+                            <p>Delete product</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PRODUCTS ================= -->
+
+        <section id="productsPage" class="page hidden">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Product Management</h1>
+                    <p>Add, update, search and delete store products.</p>
+                </div>
+
+                <button id="openAddProduct" class="primary-btn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Product
+                </button>
+
+            </div>
+
+
+            <div class="toolbar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-search"></i>
+
+                    <input
+                        type="text"
+                        id="productSearch"
+                        placeholder="Search products..."
+                    >
+
+                </div>
+
+
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                </select>
+
+
+                <button id="refreshProducts" class="secondary-btn">
+                    <i class="fa-solid fa-rotate"></i>
+                    Refresh
+                </button>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Rating</th>
+                                <th>Actions</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="productsTable"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div id="productsLoading" class="loading">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    Loading products...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BILLING ================= -->
+
+        <section id="billingPage" class="page hidden">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Billing / POS</h1>
+                    <p>Create a customer sale and calculate payment.</p>
+                </div>
+
+            </div>
+
+
+            <div class="billing-layout">
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Products</h3>
+                            <p>Select products to add to cart</p>
+                        </div>
+
+                    </div>
+
+                    <div id="billingProducts" class="billing-products"></div>
+
+                </div>
+
+
+                <div class="panel cart-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Current Bill</h3>
+                            <p>Invoice #<span id="invoiceNumber"></span></p>
+                        </div>
+
+                    </div>
+
+                    <div id="cartItems" class="cart-items"></div>
+
+
+                    <div class="bill-summary">
+
+                        <div>
+                            <span>Subtotal</span>
+                            <strong id="billSubtotal">Rs. 0</strong>
+                        </div>
+
+                        <div>
+                            <span>Discount</span>
+
+                            <input
+                                id="discount"
+                                type="number"
+                                value="0"
+                                min="0"
+                            >
+                        </div>
+
+                        <div class="total-row">
+                            <span>Total</span>
+                            <strong id="billTotal">Rs. 0</strong>
+                        </div>
+
+                    </div>
+
+
+                    <button id="completeSale" class="complete-sale-btn">
+                        <i class="fa-solid fa-check"></i>
+                        Complete Sale
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CUSTOMERS ================= -->
+
+        <section id="customersPage" class="page hidden">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Customers</h1>
+                    <p>Customer records and contact information.</p>
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="toolbar">
+
+                    <div class="search-box">
+
+                        <i class="fa-solid fa-search"></i>
+
+                        <input
+                            id="customerSearch"
+                            placeholder="Search customers..."
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Customer</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="customersTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SALES ================= -->
+
+        <section id="salesPage" class="page hidden">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Sales History</h1>
+                    <p>Completed transactions from this session.</p>
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Invoice</th>
+                                <th>Date</th>
+                                <th>Items</th>
+                                <th>Discount</th>
+                                <th>Total</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="salesTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= API ACTIVITY ================= -->
+
+        <section id="apiPage" class="page hidden">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>API Activity</h1>
+                    <p>See the REST API requests made by the application.</p>
+                </div>
+
+                <button id="clearApiLog" class="secondary-btn">
+                    Clear Log
+                </button>
+
+            </div>
+
+
+            <div class="api-info-grid">
+
+                <div class="api-info-card">
+
+                    <span class="method get">GET</span>
+
+                    <h3>Read Data</h3>
+
+                    <p>
+                        Used to retrieve products and customers.
+                    </p>
+
+                </div>
+
+
+                <div class="api-info-card">
+
+                    <span class="method post">POST</span>
+
+                    <h3>Create Data</h3>
+
+                    <p>
+                        Used for login, new products and sales.
+                    </p>
+
+                </div>
+
+
+                <div class="api-info-card">
+
+                    <span class="method put">PUT</span>
+
+                    <h3>Update Data</h3>
+
+                    <p>
+                        Used when editing products.
+                    </p>
+
+                </div>
+
+
+                <div class="api-info-card">
+
+                    <span class="method delete">DELETE</span>
+
+                    <h3>Remove Data</h3>
+
+                    <p>
+                        Used when deleting products.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>Request History</h3>
+                        <p>Live API request monitor</p>
+                    </div>
+
+                </div>
+
+                <div id="apiLog" class="api-log"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ================= PRODUCT MODAL ================= -->
+
+<div id="productModal" class="modal hidden">
+
+    <div class="modal-card">
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="modalTitle">Add Product</h2>
+                <p>Create a new store product</p>
+            </div>
+
+            <button id="closeProductModal" class="close-btn">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <form id="productForm">
+
+            <input type="hidden" id="editProductId">
+
+            <div class="form-grid">
+
+                <div class="input-group">
+
+                    <label>Product Name</label>
+
+                    <input
+                        id="productTitle"
+                        type="text"
+                        placeholder="e.g. Fresh Milk"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Category</label>
+
+                    <select id="productCategory" required>
+                        <option value="groceries">Groceries</option>
+                        <option value="beverages">Beverages</option>
+                        <option value="snacks">Snacks</option>
+                        <option value="household">Household</option>
+                        <option value="personal-care">Personal Care</option>
+                    </select>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Price</label>
+
+                    <input
+                        id="productPrice"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        placeholder="0"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Stock</label>
+
+                    <input
+                        id="productStock"
+                        type="number"
+                        min="0"
+                        placeholder="0"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group full">
+
+                    <label>Description</label>
+
+                    <textarea
+                        id="productDescription"
+                        rows="4"
+                        placeholder="Product description..."
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    id="cancelProduct"
+                    class="secondary-btn"
+                >
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    <i class="fa-solid fa-save"></i>
+                    <span id="saveProductText">Save Product</span>
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= TOAST ================= -->
+
+<div id="toastContainer" class="toast-container"></div>
+
+
+<script src="app.js"></script>
+
+</body>
+</html>
